@@ -12,19 +12,11 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text('Login Screen'),
+      appBar: AppBar(title: Text("Login Screen")),
+      body: ElevatedButton(
+        onPressed: () => context.push('/forgotpassword'),
+        child: Text("Forgot Passowrd"),
       ),
-      body: Center(
-        child: Column(
-          children: [
-            ElevatedButton(
-              onPressed: () => context.push('/forgotpassword'), 
-              child: Text('Forgot Password')
-            )
-          ],
-        ),
-      )
     );
   }
 }
