@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import '../app_theme.dart';
+import '../l10n/app_localizations.dart';
+import '../widgets/app_shared.dart';
 import '../widgets/app_text_field.dart';
 //import '../widgets/info_box.dart';
 
@@ -31,16 +33,19 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     if (!mounted) return;
     setState(() => _isLoading = false);
 
+    final l10n = AppLocalizations.of(context)!;
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Reset instructions sent')),
+      SnackBar(content: Text(l10n.resetInstructionsSent)),
     );
   }
 
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
+      backgroundColor: AppColors.bg,
       body: SafeArea(
         bottom: false,
         child: Column(
@@ -54,9 +59,15 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Image.asset(
-                            'assets/images/mcd_logo.png',
-                            height: 50,
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Image.asset(
+                                AppAssets.logo_path,
+                                height: 50,
+                              ),
+                              const LanguageToggleButton(),
+                            ],
                           ),
                           const SizedBox(height: 32),
                           Center(
@@ -76,17 +87,17 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                                 ),
                                 const SizedBox(height: 20),
                                 Text(
-                                  'Forgot Password?',
+                                  l10n.forgotPassword,
                                   style: textTheme.headlineSmall?.copyWith(
                                     color: AppColors.primary,
                                     fontWeight: FontWeight.w700,
                                   ),
                                 ),
                                 const SizedBox(height: 12),
-                                const Text(
-                                  "No worries. Enter your User ID and we'll send you instructions to reset your password.",
+                                Text(
+                                  l10n.forgotPasswordSubtitle,
                                   textAlign: TextAlign.center,
-                                  style: TextStyle(
+                                  style: const TextStyle(
                                     color: Colors.black54,
                                     height: 1.4,
                                   ),
@@ -99,19 +110,19 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                             key: _formKey,
                             child: AppTextField(
                               controller: _userIdController,
-                              label: 'User ID',
-                              hint: 'Enter User ID',
+                              label: l10n.userIdLabel,
+                              hint: l10n.userIdHint,
                               icon: Icons.person_outline,
                               validator: (value) {
                                 if (value == null || value.trim().isEmpty) {
-                                  return 'Please enter your User ID';
+                                  return l10n.userIdRequiredError;
                                 }
                                 return null;
                               },
                             ),
                           ),
                           const SizedBox(height: 16),
-                          const Text("We will send password reset instructions to your registered email address."              ),
+                          Text(l10n.resetInstructionsNote),
                           const SizedBox(height: 24),
                           ElevatedButton(
                             onPressed: _isLoading ? null : _sendResetLink,
@@ -124,18 +135,18 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                                       color: Colors.white,
                                     ),
                                   )
-                                : const Text('Send Reset Link'),
+                                : Text(l10n.sendResetLink),
                           ),
                           const SizedBox(height: 16),
                           OutlinedButton(
                             onPressed: () => Navigator.pop(context),
-                            child: const Text('Back to Login'),
+                            child: Text(l10n.backToLogin),
                           ),
                         ],
                       ),
                     ),
                     Image.asset(
-                      'assets/images/skyline.png',
+                      AppAssets.skyline_path,
                       width: double.infinity,
                       fit: BoxFit.fitWidth,
                     ),
@@ -152,10 +163,10 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                 16,
                 16 + MediaQuery.of(context).padding.bottom,
               ),
-              child: const Text(
-                '© 2024 Muscat Clearing & Depository (S.A.O.C).\nAll rights reserved.',
+              child: Text(
+                l10n.copyrightNotice,
                 textAlign: TextAlign.center,
-                style: TextStyle(color: Colors.white, height: 1.5),
+                style: const TextStyle(color: Colors.white, height: 1.5),
               ),
             ),
           ],

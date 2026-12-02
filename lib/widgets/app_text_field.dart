@@ -56,7 +56,7 @@ class _AppTextFieldState extends State<AppTextField> {
                   _obscure = !_obscure;
                 });
               }, 
-              icon: Icon(_obscure ? Icons.visibility : Icons.visibility_off)
+              icon: Icon(_obscure ? Icons.visibility_off : Icons.visibility)
             ) : null,
           ),
         ),
