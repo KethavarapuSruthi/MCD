@@ -27,5 +27,21 @@
   "resetInstructionsSent": "Reset instructions sent",
   "backToLogin": "Back to Login",
   "copyrightNotice": "© 2024 Muscat Clearing & Depository (S.A.O.C).\nAll rights reserved.",
-  "registrationTitle": "Registration Screen"
+  "registrationTitle": "Registration Screen",
+  "instrumentName": "Instrument name",
+  "username": "Username",
+  "enterUsername": "Enter username",
+  "password": "Password",
+  "confirmPassword": "Confirm password",
+  "email": "Email",
+  "enterEmailAddress": "Enter email address",
+  "formalLetter": "Formal Letter",
+  "attachLetter": "Attach Letter",
+  "commercialRegister": "Commercial Register",
+  "attachRegister": "Attach Register",
+  "phoneNumber": "Phone number",
+  "mobileNumber": "Mobile number",
+  "register": "Register",
+  "createAccount": "Create an Account",
+  "registerDescription": "Fill in the details to register with the MCD"
 }

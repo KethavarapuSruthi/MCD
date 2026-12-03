@@ -27,5 +27,21 @@
   "resetInstructionsSent": "تم إرسال تعليمات إعادة التعيين",
   "backToLogin": "العودة لتسجيل الدخول",
   "copyrightNotice": "© 2024 شركة مسقط للمقاصة والإيداع (ش.م.ع.م).\nجميع الحقوق محفوظة.",
-  "registrationTitle": "شاشة التسجيل"
+  "registrationTitle": "شاشة التسجيل",
+  "instrumentName": "اسم الأداة",
+  "username": "اسم المستخدم",
+  "enterUsername": "أدخل اسم المستخدم",
+  "password": "كلمة المرور",
+  "confirmPassword": "تأكيد كلمة المرور",
+  "email": "البريد الإلكتروني",
+  "enterEmailAddress": "أدخل عنوان البريد الإلكتروني",
+  "formalLetter": "خطاب رسمي",
+  "attachLetter": "إرفاق الخطاب",
+  "commercialRegister": "السجل التجاري",
+  "attachRegister": "إرفاق السجل التجاري",
+  "phoneNumber": "رقم الهاتف",
+  "mobileNumber": "رقم الجوال",
+  "register": "تسجيل",
+  "createAccount": "Create an Account",
+  "registerDescription": "Fill in the details to register with the MCD"
 }

@@ -91,4 +91,52 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get registrationTitle => 'شاشة التسجيل';
+
+  @override
+  String get instrumentName => 'اسم الأداة';
+
+  @override
+  String get username => 'اسم المستخدم';
+
+  @override
+  String get enterUsername => 'أدخل اسم المستخدم';
+
+  @override
+  String get password => 'كلمة المرور';
+
+  @override
+  String get confirmPassword => 'تأكيد كلمة المرور';
+
+  @override
+  String get email => 'البريد الإلكتروني';
+
+  @override
+  String get enterEmailAddress => 'أدخل عنوان البريد الإلكتروني';
+
+  @override
+  String get formalLetter => 'خطاب رسمي';
+
+  @override
+  String get attachLetter => 'إرفاق الخطاب';
+
+  @override
+  String get commercialRegister => 'السجل التجاري';
+
+  @override
+  String get attachRegister => 'إرفاق السجل التجاري';
+
+  @override
+  String get phoneNumber => 'رقم الهاتف';
+
+  @override
+  String get mobileNumber => 'رقم الجوال';
+
+  @override
+  String get register => 'تسجيل';
+
+  @override
+  String get createAccount => 'Create an Account';
+
+  @override
+  String get registerDescription => 'Fill in the details to register with the MCD';
 }
