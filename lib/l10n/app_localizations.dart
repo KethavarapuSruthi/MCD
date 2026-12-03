@@ -262,6 +262,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Registration Screen'**
   String get registrationTitle;
+
+  /// No description provided for @instrumentName.
+  ///
+  /// In en, this message translates to:
+  /// **'Instrument name'**
+  String get instrumentName;
+
+  /// No description provided for @username.
+  ///
+  /// In en, this message translates to:
+  /// **'Username'**
+  String get username;
+
+  /// No description provided for @enterUsername.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter username'**
+  String get enterUsername;
+
+  /// No description provided for @password.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get password;
+
+  /// No description provided for @confirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get confirmPassword;
+
+  /// No description provided for @email.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get email;
+
+  /// No description provided for @enterEmailAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter email address'**
+  String get enterEmailAddress;
+
+  /// No description provided for @formalLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Formal Letter'**
+  String get formalLetter;
+
+  /// No description provided for @attachLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach Letter'**
+  String get attachLetter;
+
+  /// No description provided for @commercialRegister.
+  ///
+  /// In en, this message translates to:
+  /// **'Commercial Register'**
+  String get commercialRegister;
+
+  /// No description provided for @attachRegister.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach Register'**
+  String get attachRegister;
+
+  /// No description provided for @phoneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number'**
+  String get phoneNumber;
+
+  /// No description provided for @mobileNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile number'**
+  String get mobileNumber;
+
+  /// No description provided for @register.
+  ///
+  /// In en, this message translates to:
+  /// **'Register'**
+  String get register;
+
+  /// No description provided for @createAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an Account'**
+  String get createAccount;
+
+  /// No description provided for @registerDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in the details to register with the MCD'**
+  String get registerDescription;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

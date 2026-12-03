@@ -91,4 +91,52 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get registrationTitle => 'Registration Screen';
+
+  @override
+  String get instrumentName => 'Instrument name';
+
+  @override
+  String get username => 'Username';
+
+  @override
+  String get enterUsername => 'Enter username';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get confirmPassword => 'Confirm password';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get enterEmailAddress => 'Enter email address';
+
+  @override
+  String get formalLetter => 'Formal Letter';
+
+  @override
+  String get attachLetter => 'Attach Letter';
+
+  @override
+  String get commercialRegister => 'Commercial Register';
+
+  @override
+  String get attachRegister => 'Attach Register';
+
+  @override
+  String get phoneNumber => 'Phone number';
+
+  @override
+  String get mobileNumber => 'Mobile number';
+
+  @override
+  String get register => 'Register';
+
+  @override
+  String get createAccount => 'Create an Account';
+
+  @override
+  String get registerDescription => 'Fill in the details to register with the MCD';
 }

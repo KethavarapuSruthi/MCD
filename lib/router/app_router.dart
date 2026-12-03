@@ -6,11 +6,8 @@ import '../screens/registration_screen.dart';
 
 final appRouter = GoRouter(
   initialLocation: '/',
-  routes: [ 
-    GoRoute(
-      path: '/',
-      builder: (context, state) => LoginScreen(),
-    ),
+  routes: [
+    GoRoute(path: '/', builder: (context, state) => LoginScreen()),
     GoRoute(
       path: '/forgotpassword',
       builder: (context, state) => ForgotPasswordScreen(),
@@ -18,6 +15,6 @@ final appRouter = GoRouter(
     GoRoute(
       path: '/registration',
       builder: (context, state) => RegistrationScreen(),
-    )
-  ]
+    ),
+  ],
 );

@@ -25,18 +25,18 @@ class AppTheme {
           foregroundColor: Colors.white,
           minimumSize: const Size(30, 56),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadiusGeometry.circular(10)
+            borderRadius: BorderRadiusGeometry.circular(10),
           ),
-          textStyle: const TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.w600
-          )
-        )
+          textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+        ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: Colors.white,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 18,
+        ),
         hintStyle: const TextStyle(color: Colors.black38),
         prefixIconColor: AppColors.primary,
         suffixIconColor: Colors.black87,
@@ -69,4 +69,12 @@ class AppTheme {
       ),
     );
   }
+}
+
+class AppTextStyles {
+  static const double labelSize = 13;
+  static const double inputSize = 12;
+  static const double hintSize = 11;
+
+  static const FontWeight labelWeight = FontWeight.w500;
 }
