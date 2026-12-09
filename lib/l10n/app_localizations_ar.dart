@@ -72,6 +72,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get contactUs => 'تواصل معنا';
 
   @override
+  String get pkiAuthentication => 'مصادقة بي كي آي';
+
+  @override
+  String get pkiAuth => 'بوكي';
+
+  @override
   String get forgotPasswordSubtitle => 'لا تقلق. أدخل معرّف المستخدم وسنرسل لك تعليمات إعادة تعيين كلمة المرور.';
 
   @override
@@ -120,6 +126,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get attachLetter => 'إرفاق الخطاب';
 
   @override
+  String get reqNameAr => 'اسم الممثل باللغة العربية';
+
+  @override
+  String get reqNameArHint => 'أدخل الاسم باللغة العربية';
+
+  @override
+  String get reqNameEn => 'اسم الممثل باللغة الإنجليزية';
+
+  @override
+  String get reqNameEnHint => 'أدخل الاسم باللغة الإنجليزية';
+
+  @override
   String get commercialRegister => 'السجل التجاري';
 
   @override
@@ -132,11 +150,71 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mobileNumber => 'رقم الجوال';
 
   @override
+  String get idCard => 'بطاقة الهوية';
+
+  @override
+  String get idNo => 'رقم التعريف';
+
+  @override
+  String get idCardHint => 'اختر ملفاً';
+
+  @override
+  String get idNoHint => 'أدخل رقم التعريف';
+
+  @override
+  String get idType => 'نوع الهوية';
+
+  @override
+  String get idTypeHint => 'حدد نوع الهوية';
+
+  @override
   String get register => 'تسجيل';
 
   @override
-  String get createAccount => 'Create an Account';
+  String get alreadyHaveAnAcc => 'هل لديك حساب بالفعل؟';
 
   @override
-  String get registerDescription => 'Fill in the details to register with the MCD';
+  String get createAccount => 'إنشاء حساب';
+
+  @override
+  String get registerDescription => 'أدخل البيانات للتسجيل في MCD';
+
+  @override
+  String get pkiTitle => 'مصادقة PKI';
+
+  @override
+  String get pkiSubtitleLine1 => 'يتطلب الوصول إلى الخدمة المحددة المصادقة.';
+
+  @override
+  String get pkiSubtitleLine2 => 'يرجى المتابعة باختيار أحد الخيارات التالية:';
+
+  @override
+  String get registerIdCard => 'التسجيل باستخدام البطاقة الشخصية';
+
+  @override
+  String get registerIdDescription => 'لاستخدام طريقة تسجيل الدخول هذه تحتاج إلى الرقم المدني والبطاقة وقارئ البطاقة الشخصية.';
+
+  @override
+  String get registerMbl => 'التسجيل باستخدام الهوية عبر الهاتف المحمول';
+
+  @override
+  String get registerMblDescription => 'لاستخدام طريقة تسجيل الدخول هذه تحتاج إلى شريحة اتصال (SIM) مفعّلة لخدمة PKI.';
+
+  @override
+  String get pkiRegister => 'تسجيل';
+
+  @override
+  String get pkiSubmit => 'إرسال';
+
+  @override
+  String get pkiPhoneHint => 'رقم هاتفك';
+
+  @override
+  String get pkiMethodNote => 'يمكنك اختيار الطريقة الأسهل والأنسب لك.';
+
+  @override
+  String get pkiBack => 'رجوع';
+
+  @override
+  String get pkiContinue => 'متابعة';
 }

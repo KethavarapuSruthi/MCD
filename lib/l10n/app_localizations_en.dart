@@ -72,6 +72,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contactUs => 'Contact Us';
 
   @override
+  String get pkiAuthentication => 'Pki Authentication';
+
+  @override
+  String get pkiAuth => 'PKI';
+
+  @override
   String get forgotPasswordSubtitle => 'No worries. Enter your User ID and we\'ll send you instructions to reset your password.';
 
   @override
@@ -120,6 +126,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get attachLetter => 'Attach Letter';
 
   @override
+  String get reqNameAr => 'Rep. Name in Arabic';
+
+  @override
+  String get reqNameArHint => 'Enter Name in Arabic';
+
+  @override
+  String get reqNameEn => 'Rep. Name in English';
+
+  @override
+  String get reqNameEnHint => 'Enter Name in English';
+
+  @override
   String get commercialRegister => 'Commercial Register';
 
   @override
@@ -132,11 +150,71 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mobileNumber => 'Mobile number';
 
   @override
+  String get idCard => 'Id Card';
+
+  @override
+  String get idNo => 'Id No';
+
+  @override
+  String get idCardHint => 'Choose file';
+
+  @override
+  String get idNoHint => 'Enter Id No';
+
+  @override
+  String get idType => 'Id type';
+
+  @override
+  String get idTypeHint => 'Select ID type';
+
+  @override
   String get register => 'Register';
+
+  @override
+  String get alreadyHaveAnAcc => 'Already have an account?';
 
   @override
   String get createAccount => 'Create an Account';
 
   @override
-  String get registerDescription => 'Fill in the details to register with the MCD';
+  String get registerDescription => 'Fill in the details below to register with MCD.';
+
+  @override
+  String get pkiTitle => 'PKI Authentication';
+
+  @override
+  String get pkiSubtitleLine1 => 'Access to the selected service requires authentication.';
+
+  @override
+  String get pkiSubtitleLine2 => 'Please proceed by selecting one of the following options:';
+
+  @override
+  String get registerIdCard => 'Register with ID Card';
+
+  @override
+  String get registerIdDescription => 'To use this login method you need civil ID, card and ID card reader.';
+
+  @override
+  String get registerMbl => 'Register with Mobile Identity';
+
+  @override
+  String get registerMblDescription => 'To use this login method you need PKI enabled SIM card.';
+
+  @override
+  String get pkiRegister => 'Register';
+
+  @override
+  String get pkiSubmit => 'Submit';
+
+  @override
+  String get pkiPhoneHint => 'Your phone number';
+
+  @override
+  String get pkiMethodNote => 'You can select the method that is easier and more convenient for you.';
+
+  @override
+  String get pkiBack => 'Back';
+
+  @override
+  String get pkiContinue => 'Continue';
 }

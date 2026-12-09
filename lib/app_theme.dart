@@ -6,6 +6,14 @@ class AppColors {
   static const Color bg = Color(0xFFFAF9F7);
   static const Color error = Color(0xFFD9534F);
   static const Color border = Color(0xFFE3E7F0);
+  static const Color tealStart = Color(0xFF1F7A8C);
+  static const Color greenEnd = Color(0xFF7A9A4F);
+
+  static const LinearGradient pkiGradient = LinearGradient(
+    colors: [tealStart, greenEnd],
+    begin: Alignment.centerLeft,
+    end: Alignment.centerRight,
+  );
 }
 
 class AppTheme {

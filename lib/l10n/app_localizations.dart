@@ -221,6 +221,18 @@ abstract class AppLocalizations {
   /// **'Contact Us'**
   String get contactUs;
 
+  /// No description provided for @pkiAuthentication.
+  ///
+  /// In en, this message translates to:
+  /// **'Pki Authentication'**
+  String get pkiAuthentication;
+
+  /// No description provided for @pkiAuth.
+  ///
+  /// In en, this message translates to:
+  /// **'PKI'**
+  String get pkiAuth;
+
   /// No description provided for @forgotPasswordSubtitle.
   ///
   /// In en, this message translates to:
@@ -317,6 +329,30 @@ abstract class AppLocalizations {
   /// **'Attach Letter'**
   String get attachLetter;
 
+  /// No description provided for @reqNameAr.
+  ///
+  /// In en, this message translates to:
+  /// **'Rep. Name in Arabic'**
+  String get reqNameAr;
+
+  /// No description provided for @reqNameArHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Name in Arabic'**
+  String get reqNameArHint;
+
+  /// No description provided for @reqNameEn.
+  ///
+  /// In en, this message translates to:
+  /// **'Rep. Name in English'**
+  String get reqNameEn;
+
+  /// No description provided for @reqNameEnHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Name in English'**
+  String get reqNameEnHint;
+
   /// No description provided for @commercialRegister.
   ///
   /// In en, this message translates to:
@@ -341,11 +377,53 @@ abstract class AppLocalizations {
   /// **'Mobile number'**
   String get mobileNumber;
 
+  /// No description provided for @idCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Id Card'**
+  String get idCard;
+
+  /// No description provided for @idNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Id No'**
+  String get idNo;
+
+  /// No description provided for @idCardHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose file'**
+  String get idCardHint;
+
+  /// No description provided for @idNoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Id No'**
+  String get idNoHint;
+
+  /// No description provided for @idType.
+  ///
+  /// In en, this message translates to:
+  /// **'Id type'**
+  String get idType;
+
+  /// No description provided for @idTypeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Select ID type'**
+  String get idTypeHint;
+
   /// No description provided for @register.
   ///
   /// In en, this message translates to:
   /// **'Register'**
   String get register;
+
+  /// No description provided for @alreadyHaveAnAcc.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account?'**
+  String get alreadyHaveAnAcc;
 
   /// No description provided for @createAccount.
   ///
@@ -356,8 +434,86 @@ abstract class AppLocalizations {
   /// No description provided for @registerDescription.
   ///
   /// In en, this message translates to:
-  /// **'Fill in the details to register with the MCD'**
+  /// **'Fill in the details below to register with MCD.'**
   String get registerDescription;
+
+  /// No description provided for @pkiTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'PKI Authentication'**
+  String get pkiTitle;
+
+  /// No description provided for @pkiSubtitleLine1.
+  ///
+  /// In en, this message translates to:
+  /// **'Access to the selected service requires authentication.'**
+  String get pkiSubtitleLine1;
+
+  /// No description provided for @pkiSubtitleLine2.
+  ///
+  /// In en, this message translates to:
+  /// **'Please proceed by selecting one of the following options:'**
+  String get pkiSubtitleLine2;
+
+  /// No description provided for @registerIdCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Register with ID Card'**
+  String get registerIdCard;
+
+  /// No description provided for @registerIdDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'To use this login method you need civil ID, card and ID card reader.'**
+  String get registerIdDescription;
+
+  /// No description provided for @registerMbl.
+  ///
+  /// In en, this message translates to:
+  /// **'Register with Mobile Identity'**
+  String get registerMbl;
+
+  /// No description provided for @registerMblDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'To use this login method you need PKI enabled SIM card.'**
+  String get registerMblDescription;
+
+  /// No description provided for @pkiRegister.
+  ///
+  /// In en, this message translates to:
+  /// **'Register'**
+  String get pkiRegister;
+
+  /// No description provided for @pkiSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit'**
+  String get pkiSubmit;
+
+  /// No description provided for @pkiPhoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone number'**
+  String get pkiPhoneHint;
+
+  /// No description provided for @pkiMethodNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You can select the method that is easier and more convenient for you.'**
+  String get pkiMethodNote;
+
+  /// No description provided for @pkiBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get pkiBack;
+
+  /// No description provided for @pkiContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get pkiContinue;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

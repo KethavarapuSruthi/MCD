@@ -18,6 +18,7 @@ class MyApp extends StatelessWidget {
       valueListenable: appLocale,
       builder: (context, locale, _) {
         return MaterialApp.router(
+          debugShowCheckedModeBanner: false,
           routerConfig: appRouter,
           theme: AppTheme.light(locale),
           locale: locale,

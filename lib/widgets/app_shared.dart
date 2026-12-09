@@ -9,7 +9,6 @@ class AppAssets {
   static const String skyline_path = 'assets/images/skyline.png';
 }
 
-/// Button that toggles the active app locale between English and Arabic.
 class LanguageToggleButton extends StatelessWidget {
   const LanguageToggleButton({super.key});
 
@@ -72,6 +71,50 @@ class AppScaffold extends StatelessWidget {
               fit: BoxFit.fitWidth,
             )
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class GradientButton extends StatelessWidget {
+  final String label;
+  final VoidCallback? onPressed;
+  final double height;
+  final double? width;
+
+  const GradientButton({
+    super.key,
+    required this.label,
+    required this.onPressed,
+    this.height = 44,
+    this.width,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: width,
+      height: height,
+      decoration: BoxDecoration(
+        gradient: AppColors.pkiGradient,
+        borderRadius: BorderRadius.circular(22),
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(22),
+          onTap: onPressed,
+          child: Center(
+            child: Text(
+              label,
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
         ),
       ),
     );

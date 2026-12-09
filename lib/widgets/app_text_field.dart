@@ -10,6 +10,8 @@ class AppTextField extends StatefulWidget {
   final TextInputType? keyboardType;
   final String label;
   final bool isPassword;
+  final bool readOnly;
+  final VoidCallback? onTap;
 
   const AppTextField({
     super.key,
@@ -20,6 +22,8 @@ class AppTextField extends StatefulWidget {
     this.keyboardType,
     this.label = '',
     this.isPassword = false,
+    this.readOnly = false,
+    this.onTap,
   });
 
   @override
@@ -37,27 +41,51 @@ class _AppTextFieldState extends State<AppTextField> {
 
   @override
   Widget build(BuildContext context) {
+    final isDense = Theme.of(context).inputDecorationTheme.isDense;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(widget.label),
+        Text(
+          widget.label,
+          style: TextStyle(fontWeight: FontWeight.bold),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
         const SizedBox(height: 8),
         TextFormField(
           controller: widget.controller,
           validator: widget.validator,
           obscureText: _obscure,
           keyboardType: widget.keyboardType,
-          decoration: InputDecoration(            
+          readOnly: widget.readOnly,
+          onTap: widget.onTap,
+          decoration: InputDecoration(
             hintText: widget.hint,
-            prefixIcon: Icon(widget.icon, color: AppColors.primary),
-            suffixIcon: widget.isPassword ? IconButton(
-              onPressed: () {
-                setState(() {
-                  _obscure = !_obscure;
-                });
-              }, 
-              icon: Icon(_obscure ? Icons.visibility_off : Icons.visibility)
-            ) : null,
+            prefixIcon: Icon(
+              widget.icon,
+              color: AppColors.primary,
+              size: isDense ? 18 : null,
+            ),
+            prefixIconConstraints: isDense
+                ? const BoxConstraints(minWidth: 38, minHeight: 36)
+                : null,
+            suffixIcon: widget.isPassword
+                ? IconButton(
+                    padding: isDense ? EdgeInsets.zero : null,
+                    constraints: isDense
+                        ? const BoxConstraints(minWidth: 36, minHeight: 30)
+                        : null,
+                    onPressed: () => setState(() => _obscure = !_obscure),
+                    icon: Icon(
+                      _obscure ? Icons.visibility_off : Icons.visibility,
+                      size: isDense ? 18 : null,
+                    ),
+                  )
+                : null,
+            suffixIconConstraints: isDense
+                ? const BoxConstraints(minWidth: 38, minHeight: 30)
+                : null,
           ),
         ),
       ],

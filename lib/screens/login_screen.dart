@@ -41,7 +41,7 @@ class _LoginBannerState extends State<LoginBanner> {
             itemBuilder: (context, index) => const _BannerSlide(),
           ),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 6),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: List.generate(3, (index) {
@@ -93,7 +93,7 @@ class _BannerSlide extends StatelessWidget {
                   color: AppColors.primary,
                 ),
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 6),
               Text(
                 l10n.bannerSubtitle,
                 style: const TextStyle(fontSize: 12, color: Colors.black54),
@@ -102,7 +102,6 @@ class _BannerSlide extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 12),
-        // Placeholder for the phone illustration
         Container(
           width: 110,
           height: 140,
@@ -189,7 +188,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     return null;
                   },
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: 10),
                 AppTextField(
                   controller: _passwordController,
                   hint: l10n.passwordHint,
@@ -227,21 +226,23 @@ class _LoginScreenState extends State<LoginScreen> {
                   ],
                 ),
                 const SizedBox(height: 16), // CHANGED: gap
-                ElevatedButton(
-                  onPressed: _isLoading ? null : _login,
-                  child: _isLoading
-                      ? const SizedBox(
-                          height: 22,
-                          width: 22,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2.5,
-                            color: Colors.white, 
-                          ),
-                        )
-                      : Text(l10n.loginButton),
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    onPressed: _isLoading ? null : _login,
+                    child: _isLoading
+                        ? const SizedBox(
+                            height: 22,
+                            width: 22,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2.5,
+                              color: Colors.white,
+                            ),
+                          )
+                        : Text(l10n.loginButton),
+                  ),
                 ),
                 const SizedBox(height: 24),
-                // CHANGED: added the two links
                 AuthLink(
                   text: l10n.newToMcd,
                   linkText: l10n.registerNow,
@@ -252,9 +253,14 @@ class _LoginScreenState extends State<LoginScreen> {
                   text: l10n.needHelp,
                   linkText: l10n.contactUs,
                   onTap: () {
-                    
                   },
                 ),
+                const SizedBox(height: 12),
+                AuthLink(
+                  text: l10n.pkiAuthentication, 
+                  linkText: l10n.pkiAuth, 
+                  onTap: () => context.push('/pkiauth')
+                )
               ],
             ),
           ),
