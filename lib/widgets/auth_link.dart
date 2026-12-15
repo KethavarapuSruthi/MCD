@@ -1,5 +1,9 @@
 import 'package:flutter/widgets.dart';
-import '../app_theme.dart';
+
+import '../themes/app_theme.dart';
+
+import 'package:mcddemo/generated/tokens/app_colors.g.dart';
+import 'package:flutter/material.dart';
 
 class AuthLink extends StatelessWidget {
   final String text;
@@ -23,12 +27,14 @@ class AuthLink extends StatelessWidget {
         const SizedBox(width: 4),
         GestureDetector(
           onTap: onTap,
-          child: Text(linkText,
-          style: TextStyle(
-            color: AppColors.primary,
-            fontWeight: FontWeight.w600
-          ),),
-        )
+          child: Text(
+            linkText,
+            style: TextStyle(
+              color: Theme.of(context).colorScheme.primary,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ),
       ],
     );
   }

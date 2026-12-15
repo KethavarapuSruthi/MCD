@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../app_theme.dart';
+import '../themes/app_theme.dart';
+import 'package:mcddemo/generated/tokens/app_colors.g.dart';
 
 class AppTextField extends StatefulWidget {
   final TextEditingController controller;
@@ -64,7 +65,7 @@ class _AppTextFieldState extends State<AppTextField> {
             hintText: widget.hint,
             prefixIcon: Icon(
               widget.icon,
-              color: AppColors.primary,
+              color: Theme.of(context).colorScheme.primary,
               size: isDense ? 18 : null,
             ),
             prefixIconConstraints: isDense

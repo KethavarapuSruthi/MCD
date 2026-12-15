@@ -2,12 +2,13 @@ import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../app_theme.dart';
+import '../themes/app_theme.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/app_shared.dart';
 import '../widgets/app_text_field.dart';
 import '../widgets/auth_link.dart';
 import 'package:file_picker/file_picker.dart';
+import 'package:mcddemo/generated/tokens/app_colors.g.dart';
 
 class RegistrationScreen extends StatefulWidget {
   const RegistrationScreen({super.key});
@@ -71,7 +72,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
       allowedExtensions: ['pdf', 'jpg', 'jpeg', 'png'],
     );
 
-    if (result == null || result.isEmpty) return; 
+    if (result == null || result.isEmpty) return;
     if (!mounted) return;
 
     final file = result.first;
@@ -102,25 +103,28 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
     required List<String> items,
     IconData? icon,
   }) {
+    final cs = Theme.of(context).colorScheme;
+    final c = Theme.of(context).extension<AppColorsExtension>()!;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: TextStyle(fontWeight: FontWeight.bold),),
+        Text(label, style: const TextStyle(fontWeight: FontWeight.bold)),
         const SizedBox(height: 8),
         DropdownButtonFormField2<String>(
           isExpanded: true,
           value: value,
           hint: Text(
             hint,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: AppTextStyles.hintSize,
               fontWeight: AppTextStyles.labelWeight,
-              color: Colors.black38,
+              color: c.appTextVariant,
             ),
           ),
           decoration: InputDecoration(
             prefixIcon: icon != null
-                ? Icon(icon, color: AppColors.primary, size: 18)
+                ? Icon(icon, color: cs.primary, size: 18)
                 : null,
             prefixIconConstraints: icon != null
                 ? const BoxConstraints(minWidth: 38, minHeight: 36)
@@ -139,13 +143,13 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
           buttonStyleData: const ButtonStyleData(
             padding: EdgeInsets.only(right: 4),
           ),
-          iconStyleData: const IconStyleData(
-            icon: Icon(Icons.keyboard_arrow_down, color: Colors.black54),
+          iconStyleData: IconStyleData(
+            icon: Icon(Icons.keyboard_arrow_down, color: c.appTextVariant),
             iconSize: 20,
           ),
           dropdownStyleData: DropdownStyleData(
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: cs.surface,
               borderRadius: BorderRadius.circular(10),
             ),
           ),
@@ -158,6 +162,8 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+    final c = theme.extension<AppColorsExtension>()!;
 
     return AppScaffold(
       child: Column(
@@ -166,14 +172,14 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
           Text(
             loc.createAccount,
             style: theme.textTheme.headlineSmall?.copyWith(
-              color: AppColors.primary,
+              color: cs.primary,
               fontWeight: FontWeight.w600,
             ),
           ),
           const SizedBox(height: 6),
           Text(
             loc.registerDescription,
-            style: const TextStyle(color: Colors.black54, height: 1.4),
+            style: TextStyle(color: c.appTextVariant, height: 1.4),
           ),
           const SizedBox(height: 20),
 
@@ -195,10 +201,10 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                   vertical: 10,
                   horizontal: 12,
                 ),
-                hintStyle: const TextStyle(
+                hintStyle: TextStyle(
                   fontSize: AppTextStyles.hintSize,
                   fontWeight: AppTextStyles.labelWeight,
-                  color: Colors.black38,
+                  color: c.appTextVariant,
                 ),
               ),
             ),
@@ -283,7 +289,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                           icon: Icons.attach_file,
                           readOnly: true,
                           onTap: () =>
-                            _pickFile('formalLetter', _formalLetterController),
+                              _pickFile('formalLetter', _formalLetterController),
                           validator: _required,
                         ),
                       ),
@@ -295,8 +301,8 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                           hint: loc.attachRegister,
                           icon: Icons.attach_file,
                           readOnly: true,
-                          onTap: () => _pickFile('commercialRegister', _commercialRegisterController),
-          
+                          onTap: () => _pickFile(
+                              'commercialRegister', _commercialRegisterController),
                           validator: _required,
                         ),
                       ),
@@ -414,12 +420,12 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
             child: ElevatedButton(
               onPressed: _isLoading ? null : _register,
               child: _isLoading
-                  ? const SizedBox(
+                  ? SizedBox(
                       height: 22,
                       width: 22,
                       child: CircularProgressIndicator(
                         strokeWidth: 2.5,
-                        color: Colors.white,
+                        color: cs.onPrimary,
                       ),
                     )
                   : Text(loc.register),

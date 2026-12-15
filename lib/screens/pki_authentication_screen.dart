@@ -3,7 +3,8 @@ import 'package:go_router/go_router.dart';
 import '../l10n/app_localizations.dart';
 
 import '../widgets/app_shared.dart';
-import '../app_theme.dart';
+import '../themes/app_theme.dart'; // still needed for tealStart / greenEnd
+import 'package:mcddemo/generated/tokens/app_colors.g.dart';
 
 class _PkiCard extends StatelessWidget {
   final Widget child;
@@ -12,11 +13,13 @@ class _PkiCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: cs.surface,
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
@@ -37,6 +40,8 @@ class RegisterWithCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final c = Theme.of(context).extension<AppColorsExtension>()!;
+
     return _PkiCard(
       child: Column(
         children: [
@@ -62,16 +67,16 @@ class RegisterWithCard extends StatelessWidget {
                   children: [
                     Text(
                       l10n.registerIdCard,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
                         color: AppColors.tealStart,
                       ),
                     ),
-                    SizedBox(height: 6),
+                    const SizedBox(height: 6),
                     Text(
                       l10n.registerIdDescription,
-                      style: TextStyle(fontSize: 12, color: Colors.black54),
+                      style: TextStyle(fontSize: 12, color: c.appTextVariant),
                     ),
                   ],
                 ),
@@ -111,6 +116,8 @@ class _RegisterWithMobileState extends State<RegisterWithMobile> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final c = Theme.of(context).extension<AppColorsExtension>()!;
+
     return _PkiCard(
       child: Column(
         children: [
@@ -136,16 +143,16 @@ class _RegisterWithMobileState extends State<RegisterWithMobile> {
                   children: [
                     Text(
                       l10n.registerMbl,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
                         color: AppColors.tealStart,
                       ),
                     ),
-                    SizedBox(height: 6),
+                    const SizedBox(height: 6),
                     Text(
                       l10n.registerMblDescription,
-                      style: TextStyle(fontSize: 12, color: Colors.black54),
+                      style: TextStyle(fontSize: 12, color: c.appTextVariant),
                     ),
                   ],
                 ),
@@ -171,7 +178,7 @@ class _RegisterWithMobileState extends State<RegisterWithMobile> {
                 label: l10n.pkiSubmit,
                 width: 160,
                 onPressed: () {
-                  // TODO: register with ID card
+                  // TODO: register with mobile
                 },
               ),
             ],
@@ -183,12 +190,13 @@ class _RegisterWithMobileState extends State<RegisterWithMobile> {
 }
 
 class PkiAuthenticationScreen extends StatelessWidget {
-
   const PkiAuthenticationScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-  final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context)!;
+    final cs = Theme.of(context).colorScheme;
+
     return AppScaffold(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -198,13 +206,13 @@ class PkiAuthenticationScreen extends StatelessWidget {
             style: TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.w700,
-              color: AppColors.primary,
+              color: cs.primary,
             ),
           ),
-          SizedBox(height: 8),
+          const SizedBox(height: 8),
           Text(
             '${l10n.pkiSubtitleLine1}\n${l10n.pkiSubtitleLine2}',
-            style: TextStyle(fontSize: 12, height: 1.5),
+            style: const TextStyle(fontSize: 12, height: 1.5),
           ),
           const SizedBox(height: 20),
           const RegisterWithCard(),
@@ -215,18 +223,18 @@ class PkiAuthenticationScreen extends StatelessWidget {
             width: double.infinity,
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: cs.surface,
               borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: AppColors.border),
+              border: Border.all(color: cs.outline),
             ),
             child: Row(
               children: [
-                Icon(Icons.info_outline, color: AppColors.primary),
-                SizedBox(width: 12),
+                Icon(Icons.info_outline, color: cs.primary),
+                const SizedBox(width: 12),
                 Expanded(
                   child: Text(
                     l10n.pkiMethodNote,
-                    style: TextStyle(fontSize: 12),
+                    style: const TextStyle(fontSize: 12),
                   ),
                 ),
               ],
@@ -242,8 +250,8 @@ class PkiAuthenticationScreen extends StatelessWidget {
                   label: Text(l10n.pkiBack),
                   style: OutlinedButton.styleFrom(
                     minimumSize: const Size(0, 52),
-                    foregroundColor: AppColors.primary,
-                    side: const BorderSide(color: AppColors.primary),
+                    foregroundColor: cs.primary,
+                    side: BorderSide(color: cs.primary),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10),
                     ),
@@ -253,9 +261,7 @@ class PkiAuthenticationScreen extends StatelessWidget {
               const SizedBox(width: 16),
               Expanded(
                 child: ElevatedButton(
-                  onPressed: () {
-                    
-                  },
+                  onPressed: () {},
                   child: Text(l10n.pkiContinue),
                 ),
               ),

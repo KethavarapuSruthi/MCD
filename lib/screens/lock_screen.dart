@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import '../biometric_service.dart';
+import '../services/biometric_service.dart';
 import 'package:local_auth/local_auth.dart' show BiometricType;
 
 class LockScreen extends StatefulWidget {

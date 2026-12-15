@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../app_theme.dart';
+import '../themes/app_theme.dart';
 import '../l10n/app_localizations.dart';
-import '../locale_controller.dart';
+import '../notifiers/locale_controller.dart';
+import '../notifiers/theme_controller.dart';
 
 class AppAssets {
   static const String logo_path = 'assets/images/mcd_logo.png';
@@ -23,6 +24,21 @@ class LanguageToggleButton extends StatelessWidget {
   }
 }
 
+class ThemeToggleButton extends StatelessWidget {
+  const ThemeToggleButton({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return TextButton(
+      onPressed: () {
+        appThemeMode.value = isDark ? ThemeMode.light : ThemeMode.dark;
+      },
+      child: Text(isDark ? 'Light' : 'Dark'),
+    );
+  }
+}
+
 class BrandAppBar extends StatelessWidget implements PreferredSizeWidget {
   final bool centerLogo;
 
@@ -36,6 +52,7 @@ class BrandAppBar extends StatelessWidget implements PreferredSizeWidget {
     return AppBar(
       actions: const [
         LanguageToggleButton(),
+        ThemeToggleButton()
       ],
       toolbarHeight: 70,
       centerTitle: centerLogo,
@@ -47,32 +64,32 @@ class BrandAppBar extends StatelessWidget implements PreferredSizeWidget {
 class AppScaffold extends StatelessWidget {
   final Widget child;
   final bool centerLogo;
+  final Widget? footer;
 
   const AppScaffold({
     super.key,
     required this.child,
-    this.centerLogo = false
+    this.centerLogo = false,
+    this.footer,
   });
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: BrandAppBar(centerLogo: centerLogo,),
+      appBar: BrandAppBar(centerLogo: centerLogo),
       body: SingleChildScrollView(
         child: Column(
           children: [
-            Padding(
-              padding: const EdgeInsets.all(24),
-              child: child,
-            ),
+            Padding(padding: const EdgeInsets.all(24), child: child),
             Image.asset(
               AppAssets.skyline_path,
               width: double.infinity,
               fit: BoxFit.fitWidth,
-            )
+            ),
           ],
         ),
       ),
+      bottomNavigationBar: footer,
     );
   }
 }

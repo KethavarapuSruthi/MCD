@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../widgets/app_shared.dart';
-import '../app_theme.dart';
 import '../widgets/app_text_field.dart';
-import '../widgets/auth_link.dart'; 
+import '../widgets/auth_link.dart';
 import '../l10n/app_localizations.dart';
+import 'package:mcddemo/notifiers/theme_controller.dart';
+import 'package:mcddemo/generated/tokens/app_colors.g.dart';
 
 class LoginBanner extends StatefulWidget {
   const LoginBanner({super.key});
@@ -26,6 +27,8 @@ class _LoginBannerState extends State<LoginBanner> {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+
     return Column(
       children: [
         SizedBox(
@@ -52,7 +55,7 @@ class _LoginBannerState extends State<LoginBanner> {
               height: 6,
               width: isActive ? 24 : 12,
               decoration: BoxDecoration(
-                color: isActive ? AppColors.primary : Colors.black12,
+                color: isActive ? cs.primary : cs.outline,
                 borderRadius: BorderRadius.circular(3),
               ),
             );
@@ -69,6 +72,8 @@ class _BannerSlide extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final cs = Theme.of(context).colorScheme;
+    final c = Theme.of(context).extension<AppColorsExtension>()!;
 
     return Row(
       children: [
@@ -87,16 +92,16 @@ class _BannerSlide extends StatelessWidget {
               ),
               Text(
                 l10n.bannerTitleLine3,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.w700,
-                  color: AppColors.primary,
+                  color: cs.primary,
                 ),
               ),
               const SizedBox(height: 6),
               Text(
                 l10n.bannerSubtitle,
-                style: const TextStyle(fontSize: 12, color: Colors.black54),
+                style: TextStyle(fontSize: 12, color: c.appTextVariant),
               ),
             ],
           ),
@@ -106,13 +111,13 @@ class _BannerSlide extends StatelessWidget {
           width: 110,
           height: 140,
           decoration: BoxDecoration(
-            color: AppColors.primary.withValues(alpha: 0.08),
+            color: cs.primary.withValues(alpha: 0.08),
             borderRadius: BorderRadius.circular(16),
           ),
-          child: const Icon(
+          child: Icon(
             Icons.phone_android,
             size: 48,
-            color: AppColors.primary,
+            color: cs.primary,
           ),
         ),
       ],
@@ -148,7 +153,7 @@ class _LoginScreenState extends State<LoginScreen> {
       _isLoading = true;
     });
 
-    await Future.delayed(const Duration(seconds: 2)); // CHANGED: const
+    await Future.delayed(const Duration(seconds: 2));
 
     if (!mounted) return;
 
@@ -194,7 +199,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   hint: l10n.passwordHint,
                   icon: Icons.lock_outline,
                   label: l10n.passwordLabel,
-                  isPassword: true, 
+                  isPassword: true,
                   validator: (value) {
                     if (value == null || value.length < 8) {
                       return l10n.passwordMinLengthError;
@@ -202,9 +207,9 @@ class _LoginScreenState extends State<LoginScreen> {
                     return null;
                   },
                 ),
-                const SizedBox(height: 8), 
+                const SizedBox(height: 8),
                 Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween, 
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Row(
                       children: [
@@ -225,18 +230,18 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   ],
                 ),
-                const SizedBox(height: 16), // CHANGED: gap
+                const SizedBox(height: 16),
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
                     onPressed: _isLoading ? null : _login,
                     child: _isLoading
-                        ? const SizedBox(
+                        ? SizedBox(
                             height: 22,
                             width: 22,
                             child: CircularProgressIndicator(
                               strokeWidth: 2.5,
-                              color: Colors.white,
+                              color: Theme.of(context).colorScheme.onPrimary,
                             ),
                           )
                         : Text(l10n.loginButton),
@@ -252,15 +257,14 @@ class _LoginScreenState extends State<LoginScreen> {
                 AuthLink(
                   text: l10n.needHelp,
                   linkText: l10n.contactUs,
-                  onTap: () {
-                  },
+                  onTap: () {},
                 ),
                 const SizedBox(height: 12),
                 AuthLink(
-                  text: l10n.pkiAuthentication, 
-                  linkText: l10n.pkiAuth, 
-                  onTap: () => context.push('/pkiauth')
-                )
+                  text: l10n.pkiAuthentication,
+                  linkText: l10n.pkiAuth,
+                  onTap: () => context.push('/pkiauth'),
+                ),
               ],
             ),
           ),
