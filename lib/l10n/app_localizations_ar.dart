@@ -217,4 +217,76 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get pkiContinue => 'متابعة';
+
+  @override
+  String get ar => 'العربية';
+
+  @override
+  String get goodMorning => 'صباح الخير';
+
+  @override
+  String get userName => 'أرجون ريدي';
+
+  @override
+  String get totalBalance => 'إجمالي الرصيد';
+
+  @override
+  String get balanceTrend => '▲ 2.4% هذا الشهر';
+
+  @override
+  String get savingsAccount => 'حساب التوفير •••• 4821';
+
+  @override
+  String get send => 'إرسال';
+
+  @override
+  String get request => 'طلب';
+
+  @override
+  String get payBills => 'دفع الفواتير';
+
+  @override
+  String get more => 'المزيد';
+
+  @override
+  String get recentTransactions => 'المعاملات الأخيرة';
+
+  @override
+  String get seeAll => 'عرض الكل';
+
+  @override
+  String get amazonShopping => 'تسوق أمازون';
+
+  @override
+  String get todayTime => 'اليوم، 11:20 صباحاً';
+
+  @override
+  String get salaryCredit => 'إيداع الراتب';
+
+  @override
+  String get dec1Time => '1 ديسمبر، 9:00 صباحاً';
+
+  @override
+  String get netflixSubscription => 'اشتراك نتفليكس';
+
+  @override
+  String get nov29Time => '29 نوفمبر، 6:45 مساءً';
+
+  @override
+  String get electricityBill => 'فاتورة الكهرباء';
+
+  @override
+  String get nov27Time => '27 نوفمبر، 2:10 مساءً';
+
+  @override
+  String get navHome => 'الرئيسية';
+
+  @override
+  String get navCards => 'البطاقات';
+
+  @override
+  String get navAnalytics => 'التحليلات';
+
+  @override
+  String get navProfile => 'الملف الشخصي';
 }

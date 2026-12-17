@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mcddemo/screens/home_screen.dart';
 
 import '../widgets/app_shared.dart';
 import '../widgets/app_text_field.dart';
@@ -161,9 +162,8 @@ class _LoginScreenState extends State<LoginScreen> {
       _isLoading = false;
     });
 
-    final l10n = AppLocalizations.of(context)!;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(l10n.loginSuccess)),
+    Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => const HomeScreen())
     );
   }
 

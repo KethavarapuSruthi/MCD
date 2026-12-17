@@ -514,6 +514,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Continue'**
   String get pkiContinue;
+
+  /// No description provided for @ar.
+  ///
+  /// In en, this message translates to:
+  /// **'AR'**
+  String get ar;
+
+  /// No description provided for @goodMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning'**
+  String get goodMorning;
+
+  /// No description provided for @userName.
+  ///
+  /// In en, this message translates to:
+  /// **'Arjun Reddy'**
+  String get userName;
+
+  /// No description provided for @totalBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Balance'**
+  String get totalBalance;
+
+  /// No description provided for @balanceTrend.
+  ///
+  /// In en, this message translates to:
+  /// **'▲ 2.4% this month'**
+  String get balanceTrend;
+
+  /// No description provided for @savingsAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings •••• 4821'**
+  String get savingsAccount;
+
+  /// No description provided for @send.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get send;
+
+  /// No description provided for @request.
+  ///
+  /// In en, this message translates to:
+  /// **'Request'**
+  String get request;
+
+  /// No description provided for @payBills.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay Bills'**
+  String get payBills;
+
+  /// No description provided for @more.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get more;
+
+  /// No description provided for @recentTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent Transactions'**
+  String get recentTransactions;
+
+  /// No description provided for @seeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get seeAll;
+
+  /// No description provided for @amazonShopping.
+  ///
+  /// In en, this message translates to:
+  /// **'Amazon Shopping'**
+  String get amazonShopping;
+
+  /// No description provided for @todayTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Today, 11:20 AM'**
+  String get todayTime;
+
+  /// No description provided for @salaryCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Salary Credit'**
+  String get salaryCredit;
+
+  /// No description provided for @dec1Time.
+  ///
+  /// In en, this message translates to:
+  /// **'Dec 1, 9:00 AM'**
+  String get dec1Time;
+
+  /// No description provided for @netflixSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'Netflix Subscription'**
+  String get netflixSubscription;
+
+  /// No description provided for @nov29Time.
+  ///
+  /// In en, this message translates to:
+  /// **'Nov 29, 6:45 PM'**
+  String get nov29Time;
+
+  /// No description provided for @electricityBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Electricity Bill'**
+  String get electricityBill;
+
+  /// No description provided for @nov27Time.
+  ///
+  /// In en, this message translates to:
+  /// **'Nov 27, 2:10 PM'**
+  String get nov27Time;
+
+  /// No description provided for @navHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get navHome;
+
+  /// No description provided for @navCards.
+  ///
+  /// In en, this message translates to:
+  /// **'Cards'**
+  String get navCards;
+
+  /// No description provided for @navAnalytics.
+  ///
+  /// In en, this message translates to:
+  /// **'Analytics'**
+  String get navAnalytics;
+
+  /// No description provided for @navProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get navProfile;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

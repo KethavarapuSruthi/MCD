@@ -6,8 +6,11 @@ import '../notifiers/locale_controller.dart';
 import '../notifiers/theme_controller.dart';
 
 class AppAssets {
-  static const String logo_path = 'assets/images/mcd_logo.png';
-  static const String skyline_path = 'assets/images/skyline.png';
+  static const logo_path = 'assets/images/mcd_logo.png';
+  static const logo_dark_path = 'assets/images/mcd_logo_dark.png';
+
+  static const skyline_path = 'assets/images/skyline.png';
+  static const skyline_dark_path = 'assets/images/skyline_dark.png';
 }
 
 class LanguageToggleButton extends StatelessWidget {
@@ -56,7 +59,39 @@ class BrandAppBar extends StatelessWidget implements PreferredSizeWidget {
       ],
       toolbarHeight: 70,
       centerTitle: centerLogo,
-      title: Image.asset(AppAssets.logo_path, height: 40),
+      title: ThemedImage(
+        light: AppAssets.logo_path,
+        dark: AppAssets.logo_dark_path,
+        height: 40,
+      ),
+    );
+  }
+}
+
+class ThemedImage extends StatelessWidget {
+  final String light;
+  final String dark;
+  final double? height;
+  final double? width;
+  final BoxFit? fit;
+
+  const ThemedImage({
+    super.key,
+    required this.light,
+    required this.dark,
+    this.height,
+    this.width,
+    this.fit,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return Image.asset(
+      isDark ? dark : light,
+      height: height,
+      width: width,
+      fit: fit,
     );
   }
 }
@@ -81,8 +116,9 @@ class AppScaffold extends StatelessWidget {
         child: Column(
           children: [
             Padding(padding: const EdgeInsets.all(24), child: child),
-            Image.asset(
-              AppAssets.skyline_path,
+            ThemedImage(
+              light: AppAssets.skyline_path,
+              dark: AppAssets.skyline_dark_path,
               width: double.infinity,
               fit: BoxFit.fitWidth,
             ),

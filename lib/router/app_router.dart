@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mcddemo/screens/home_screen.dart';
 
 import '../screens/forgot_password_screen.dart';
 import '../screens/login_screen.dart';
@@ -26,6 +27,10 @@ final appRouter = GoRouter(
     GoRoute(
       path: '/unlock',
       builder: ((context, state) => LockScreen()),
+    ),
+    GoRoute(
+      path: '/homescreen',
+      builder: (context, state) => HomeScreen(),
     )
   ],
 );

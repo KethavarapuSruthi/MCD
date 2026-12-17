@@ -217,4 +217,76 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pkiContinue => 'Continue';
+
+  @override
+  String get ar => 'AR';
+
+  @override
+  String get goodMorning => 'Good morning';
+
+  @override
+  String get userName => 'Arjun Reddy';
+
+  @override
+  String get totalBalance => 'Total Balance';
+
+  @override
+  String get balanceTrend => '▲ 2.4% this month';
+
+  @override
+  String get savingsAccount => 'Savings •••• 4821';
+
+  @override
+  String get send => 'Send';
+
+  @override
+  String get request => 'Request';
+
+  @override
+  String get payBills => 'Pay Bills';
+
+  @override
+  String get more => 'More';
+
+  @override
+  String get recentTransactions => 'Recent Transactions';
+
+  @override
+  String get seeAll => 'See all';
+
+  @override
+  String get amazonShopping => 'Amazon Shopping';
+
+  @override
+  String get todayTime => 'Today, 11:20 AM';
+
+  @override
+  String get salaryCredit => 'Salary Credit';
+
+  @override
+  String get dec1Time => 'Dec 1, 9:00 AM';
+
+  @override
+  String get netflixSubscription => 'Netflix Subscription';
+
+  @override
+  String get nov29Time => 'Nov 29, 6:45 PM';
+
+  @override
+  String get electricityBill => 'Electricity Bill';
+
+  @override
+  String get nov27Time => 'Nov 27, 2:10 PM';
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navCards => 'Cards';
+
+  @override
+  String get navAnalytics => 'Analytics';
+
+  @override
+  String get navProfile => 'Profile';
 }
