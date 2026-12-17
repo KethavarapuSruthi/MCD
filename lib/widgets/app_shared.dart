@@ -37,7 +37,7 @@ class ThemeToggleButton extends StatelessWidget {
       onPressed: () {
         appThemeMode.value = isDark ? ThemeMode.light : ThemeMode.dark;
       },
-      child: Text(isDark ? 'Light' : 'Dark'),
+      child: Icon(isDark ? Icons.light_mode_outlined : Icons.dark_mode_outlined),
     );
   }
 }

@@ -27,7 +27,7 @@ class MyApp extends StatelessWidget {
               theme: AppTheme.light(locale),
               darkTheme: AppTheme.dark(locale),
               themeMode: mode,
-              themeAnimationDuration: const Duration(milliseconds: 100),
+              themeAnimationDuration: Duration.zero,
               themeAnimationCurve: Curves.easeInOut,
               locale: locale,
               supportedLocales: AppLocalizations.supportedLocales,
